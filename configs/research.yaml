@@ -1,0 +1,99 @@
+paths:
+  raw_itch: data/raw/itch
+  scans: data/interim/scans
+  l2: data/processed/l2
+  features: data/processed/features
+  sequence_shards: data/processed/sequence_shards
+  artifacts: artifacts
+  reports: reports
+
+source:
+  base_url: "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/"
+  protocol: NASDAQ TotalView-ITCH 5.0
+  raw_bytes:
+    "2019-01-30": 4764426091
+    "2019-03-27": 5510131732
+    "2019-07-30": 3662140094
+    "2019-08-30": 4075649457
+    "2019-10-30": 3872931242
+    "2019-12-30": 3524013057
+
+dates:
+  train: ["2019-01-30", "2019-03-27", "2019-07-30"]
+  development: "2019-08-30"
+  locked: ["2019-10-30", "2019-12-30"]
+
+universe:
+  size: 10
+  minimum_size: 8
+  ranking_date: "2019-01-30"
+  symbols: [AMD, GOOG, AAPL, GOOGL, MSFT, NVDA, MU, INTC, FB, AMAT]
+
+session:
+  open_ns: 34200000000000
+  close_ns: 57600000000000
+  block_minutes: 30
+
+book:
+  depth: 10
+  tick_size: 0.01
+
+features:
+  # Use legacy_float only to reproduce the original benchmark in reports/data.
+  direction_rule: itch_units
+  clock_horizons_ms: [10, 50, 100, 250, 500]
+  event_horizons: [10, 20, 50]
+  flow_windows_ms: [10, 50, 100, 500, 1000]
+  ofi_levels: 5
+  young_order_ms: 100.0
+  primary_horizon_ms: 100
+  sequence_length: 100
+  sample_modulus: 5
+  row_id_namespace: phase6b-v5
+  transform_sample_modulus: 101
+  minimum_free_gib: 30
+
+cpu_models:
+  seed: 20260908
+  tuning_modulus: 100
+  final_split: {early_stop_start: 0.70, calibration_start: 0.85}
+  logistic:
+    C: [0.01, 0.1, 1.0]
+    class_weight: [null, balanced]
+    epochs: 5
+    batch_rows: 65536
+    eta0: 0.001
+  lightgbm_common:
+    objective: multiclass
+    num_class: 3
+    deterministic: true
+    force_col_wise: true
+    num_threads: 8
+    num_boost_round: 600
+    early_stopping_rounds: 75
+    feature_fraction: 1.0
+    bagging_fraction: 1.0
+    seed: 20260908
+  lightgbm_grid:
+    - {num_leaves: 31, max_depth: -1, min_data_in_leaf: 1000, learning_rate: 0.05}
+    - {num_leaves: 63, max_depth: -1, min_data_in_leaf: 1000, learning_rate: 0.05}
+    - {num_leaves: 31, max_depth: 8, min_data_in_leaf: 2000, learning_rate: 0.05}
+    - {num_leaves: 63, max_depth: 10, min_data_in_leaf: 2000, learning_rate: 0.03}
+  bootstrap_draws: 10000
+
+sequence_models:
+  seed: 20260909
+  families: [deeplob_book, tcn_book, hybrid_deeplob_flow]
+  losses: [weighted_cross_entropy, focal_loss_gamma_2]
+  folds:
+    - {base_train: ["2019-01-30"], control: "2019-03-27"}
+    - {base_train: ["2019-01-30", "2019-03-27"], control: "2019-07-30"}
+  control_split: {early_stop: 0.30, calibration: 0.20, validation: 0.50}
+  batch_size: 256
+  num_workers: 4
+  epochs: 60
+  patience: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  gradient_clip: 1.0
+  gradient_accumulation: 2

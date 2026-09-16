@@ -1,0 +1,95 @@
+{
+  "closed_orders": 1017775016,
+  "days": [
+    {
+      "canonical_hash": "c83c475b5240f5d6dc907b577939ab1e6478545ea79603a18bc2a76c53140546",
+      "closed_orders": 191919099,
+      "date": "2019-01-30",
+      "feature_rows": 2783402,
+      "l2_rows": 13909969,
+      "lifecycle_violations": 0,
+      "live_orders_end": 0,
+      "messages": 368366634,
+      "raw_bytes": 4764426091,
+      "sequence_endpoints": 2783100
+    },
+    {
+      "canonical_hash": "02f8c234e6a37a027b5b34c93abb60c017b7a285446e926d719e90cd195dfaad",
+      "closed_orders": 222329914,
+      "date": "2019-03-27",
+      "feature_rows": 2893151,
+      "l2_rows": 14461199,
+      "lifecycle_violations": 0,
+      "live_orders_end": 0,
+      "messages": 422264305,
+      "raw_bytes": 5510131732,
+      "sequence_endpoints": 2892900
+    },
+    {
+      "canonical_hash": "3ff323142afdb561b9bd0ec9ee7cf929d6c641d37d78db16b5902f507ead2088",
+      "closed_orders": 146714701,
+      "date": "2019-07-30",
+      "feature_rows": 1666553,
+      "l2_rows": 8349623,
+      "lifecycle_violations": 0,
+      "live_orders_end": 0,
+      "messages": 282229684,
+      "raw_bytes": 3662140094,
+      "sequence_endpoints": 1666302
+    },
+    {
+      "canonical_hash": "6b80d21b07d839224250d308ef56b68507841ba09281480d174f5655ece5167a",
+      "closed_orders": 162388571,
+      "date": "2019-08-30",
+      "feature_rows": 1967800,
+      "l2_rows": 9845645,
+      "lifecycle_violations": 0,
+      "live_orders_end": 0,
+      "messages": 310317357,
+      "raw_bytes": 4075649457,
+      "sequence_endpoints": 1967271
+    },
+    {
+      "canonical_hash": "95bc207ee5fc70e322e9347730761d653be9d0bb988a328b8afe7bdf1d064126",
+      "closed_orders": 154152208,
+      "date": "2019-10-30",
+      "feature_rows": 1726824,
+      "l2_rows": 8638097,
+      "lifecycle_violations": 0,
+      "live_orders_end": 0,
+      "messages": 293989079,
+      "raw_bytes": 3872931242,
+      "sequence_endpoints": 1726546
+    },
+    {
+      "canonical_hash": "30f65aea3d9e735f660f82bf2a351f209e4ce6012819b2b3d731ab1442da8f63",
+      "closed_orders": 140270523,
+      "date": "2019-12-30",
+      "feature_rows": 1703543,
+      "l2_rows": 8519229,
+      "lifecycle_violations": 0,
+      "live_orders_end": 0,
+      "messages": 268744780,
+      "raw_bytes": 3524013057,
+      "sequence_endpoints": 1703309
+    }
+  ],
+  "feature_rows": 12741273,
+  "l2_rows": 63723762,
+  "messages": 1945911839,
+  "protocol": "NASDAQ TotalView-ITCH 5.0",
+  "sequence_endpoints": 12739428,
+  "symbols": [
+    "AMD",
+    "GOOG",
+    "AAPL",
+    "GOOGL",
+    "MSFT",
+    "NVDA",
+    "MU",
+    "INTC",
+    "FB",
+    "AMAT"
+  ],
+  "universe_hash": "ccaa195383264857ce3e79e8827a02e36ef38218a180a283e269601420bce0df"
+}

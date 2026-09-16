@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.egg-info/
+.DS_Store
+
+data/raw/**
+data/interim/**
+data/processed/**
+!data/*/.gitkeep
+artifacts/
+*.partial
